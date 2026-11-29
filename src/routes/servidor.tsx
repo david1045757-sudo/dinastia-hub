@@ -62,7 +62,7 @@ function ServerPage() {
   }, []);
 
   const online = server?.online === true;
-  const isOpen = server?.is_open === true || server?.is_open === 1;
+  const isOpen = Boolean(server?.is_open);
 
   const serverForStatus = server
     ? {

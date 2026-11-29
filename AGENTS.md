@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+Home occupancy and availability rules live in a presentation-only helper with unit tests; keep it independent of polling and API transport so visual changes do not alter requests.

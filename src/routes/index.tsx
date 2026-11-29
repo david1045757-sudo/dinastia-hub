@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Ticket, Users, Power, ArrowRight } from "lucide-react";
 import { getMtaServerStatus, type MtaServerStatus } from "@/lib/mtaApi";
 import { Button } from "@/components/ui/button";
+import { homeStatus } from "@/lib/home-status";
+import cityImage from "@/assets/dinastia-los-santos.jpg";
 
 const POLL_INTERVAL = 30000;
 
@@ -57,31 +59,22 @@ function Home() {
     };
   }, []);
 
-  const isOnline = server?.online === true;
-  const isOpen = Boolean(server?.is_open);
-  const playersOnline = server?.players_online ?? 0;
-  const maxPlayers = server?.max_players ?? 0;
-  const playerPercentage =
-    maxPlayers > 0 ? Math.min((playersOnline / maxPlayers) * 100, 100) : 0;
+  const { online: isOnline, open: isOpen, percentage: playerPercentage } = homeStatus(server);
 
   const loading = server === null;
 
   return (
     <main className="relative overflow-hidden">
-      {/* Glow de fondo */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[480px] bg-[radial-gradient(60%_60%_at_50%_0%,oklch(0.8_0.115_227/0.18),transparent_70%)]"
-      />
-
-      {/* HERO */}
-      <section className="container-page pt-20 pb-10 text-center sm:pt-28">
-        <p className="text-xs tracking-[0.3em] text-primary uppercase">
-          Comunidad MTA:SA
+      <section className="relative isolate flex min-h-[520px] items-center justify-center px-5 py-16 text-center sm:min-h-[580px] sm:py-20">
+        <img src={cityImage} width={1536} height={1024} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-background/50" />
+        <div className="w-full max-w-3xl">
+        <p className="text-xs font-medium text-primary uppercase">
+          MTA:SA · ROLEPLAY
         </p>
-        <h1 className="mt-4 text-5xl font-bold sm:text-7xl">
-          <span className="text-gradient-sky">DINASTIA</span>{" "}
-          <span className="text-foreground">RP</span>
+        <h1 className="mt-5 text-5xl font-extrabold tracking-normal sm:text-7xl lg:text-8xl">
+          <span className="text-foreground">DINASTIA</span>{" "}
+          <span className="text-primary">RP</span>
         </h1>
         <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
           Tu historia comienza aquí.
@@ -93,44 +86,38 @@ function Home() {
         </div>
 
         {/* Botones principales */}
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg" className="h-12 px-7 text-base">
+        <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <Button asChild size="lg" className="h-14 px-8 text-sm font-bold">
             <Link to="/soporte">
               <Ticket className="h-5 w-5" />
-              Abrir ticket
+              ABRIR TICKET
             </Link>
           </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="h-12 px-7 text-base"
-          >
-            <Link to="/servidor">
-              <Power className="h-5 w-5" />
-              Entrar al servidor
-            </Link>
-          </Button>
+          {server?.address && isOnline && isOpen ? (
+            <Button asChild size="lg" variant="outline" className="h-14 border-primary/60 bg-background/70 px-8 text-sm font-bold text-primary hover:border-primary">
+              <a href={server.address}><Power className="h-5 w-5" />ENTRAR AL SERVIDOR</a>
+            </Button>
+          ) : (
+            <Button disabled size="lg" variant="outline" className="h-14 border-primary/60 bg-background/70 px-8 text-sm font-bold text-primary" title={!server?.address ? "Dirección no disponible" : !isOnline ? "Servidor offline" : "Servidor cerrado"}>
+              <Power className="h-5 w-5" />ENTRAR AL SERVIDOR
+            </Button>
+          )}
+        </div>
         </div>
       </section>
 
       {/* TARJETA DE JUGADORES + BARRA DE OCUPACIÓN */}
-      <section className="container-page pb-24">
+      <section className="container-page py-10 sm:py-12">
         <div className="mx-auto max-w-2xl">
-          <div className="surface-panel overflow-hidden p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-4">
+          <div className="overflow-hidden rounded-lg border border-border bg-card p-5 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <span className="flex h-11 w-11 items-center justify-center rounded-md bg-primary/10 text-primary">
                   <Users className="h-6 w-6" />
                 </span>
                 <div className="text-left">
-                  <p className="text-sm font-medium text-muted-foreground">
-                    Jugadores conectados
-                  </p>
-                  <p className="text-xs text-muted-foreground/70">
-                    {isOnline
-                      ? "En vivo desde el servidor"
-                      : "Servidor desconectado"}
+                  <p className="text-xs font-semibold text-muted-foreground uppercase">
+                    JUGADORES CONECTADOS
                   </p>
                 </div>
               </div>
@@ -138,10 +125,10 @@ function Home() {
               <div className="text-right">
                 <div className="flex items-baseline justify-end gap-1">
                   <span className="text-4xl font-bold tabular-nums text-foreground">
-                    {loading ? "—" : playersOnline}
+                    {loading ? "—" : server?.players_online}
                   </span>
                   <span className="text-xl text-muted-foreground">
-                    / {loading ? "—" : maxPlayers}
+                    / {loading ? "—" : server?.max_players}
                   </span>
                 </div>
               </div>
@@ -164,7 +151,7 @@ function Home() {
                 aria-label="Ocupación del servidor"
               >
                 <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] duration-700 ease-out"
+                  className="absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] duration-700 ease-out motion-reduce:transition-none"
                   style={{ width: `${loading ? 0 : playerPercentage}%` }}
                 />
               </div>
@@ -173,7 +160,6 @@ function Home() {
             {/* Estado administrativo discreto */}
             {!loading && isOnline && (
               <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-5 text-xs">
-                <span className="text-muted-foreground">Estado administrativo:</span>
                 {isOpen ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-medium text-success">
                     <span className="h-1.5 w-1.5 rounded-full bg-success" />
@@ -198,7 +184,7 @@ function Home() {
           <div className="mt-4 flex justify-center">
             <Button asChild variant="link" className="text-muted-foreground">
               <Link to="/servidor">
-                Ver detalle técnico del servidor
+                Ver servidor
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -238,12 +224,12 @@ function ServerStatusPill({
     >
       <span className="relative flex h-2.5 w-2.5">
         {isOnline && (
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
         )}
         <span
           className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
             isOnline
-              ? "bg-success shadow-[0_0_10px_oklch(0.72_0.16_155/0.8)]"
+              ? "bg-success"
               : "bg-destructive"
           }`}
         />
