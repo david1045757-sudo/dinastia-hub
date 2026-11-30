@@ -8,6 +8,13 @@
       "when": 1796067333334,
       "tag": "0000_restrict_profile_and_rank_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796067722145,
+      "tag": "0001_create_community_regulations",
+      "breakpoints": true
     }
   ]
 }

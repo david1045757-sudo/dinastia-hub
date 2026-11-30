@@ -13,4 +13,5 @@ Home occupancy and availability rules live in a presentation-only helper with un
 
 Profile and rank reads must be scoped to owners and authorized workflows; registration uses a boolean-only username availability function so anonymous checks never expose profile records.
 
-Community regulations and staff application scaffolding use local content definitions; do not enable submissions without an authenticated persistence and review flow, because the current form is intentionally closed.
+Regulation categories and staff application scaffolding use local content definitions; do not enable staff submissions without an authenticated persistence and review flow, because the current form is intentionally closed.
+Regulation content is persisted in public.regulations; reuse the existing news.manage permission for administrative writes and draft reads, and expose only published rules publicly so content management follows existing authorization.
