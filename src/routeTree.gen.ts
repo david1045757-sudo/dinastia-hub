@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as NormativasRouteImport } from './routes/normativas'
 import { Route as NoticiasRouteImport } from './routes/noticias'
+import { Route as PostulacionesRouteImport } from './routes/postulaciones'
 import { Route as ServidorRouteImport } from './routes/servidor'
 import { Route as SoporteRouteImport } from './routes/soporte'
 import { Route as AuthenticatedNotificacionesRouteImport } from './routes/_authenticated/notificaciones'
@@ -43,9 +45,19 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NormativasRoute = NormativasRouteImport.update({
+  id: '/normativas',
+  path: '/normativas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NoticiasRoute = NoticiasRouteImport.update({
   id: '/noticias',
   path: '/noticias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostulacionesRoute = PostulacionesRouteImport.update({
+  id: '/postulaciones',
+  path: '/postulaciones',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServidorRoute = ServidorRouteImport.update({
@@ -137,7 +149,9 @@ const ApiPublicMtaHeartbeatRoute = ApiPublicMtaHeartbeatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/normativas': typeof NormativasRoute
   '/noticias': typeof NoticiasRoute
+  '/postulaciones': typeof PostulacionesRoute
   '/servidor': typeof ServidorRoute
   '/soporte': typeof SoporteRoute
   '/notificaciones': typeof AuthenticatedNotificacionesRoute
@@ -157,7 +171,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/normativas': typeof NormativasRoute
   '/noticias': typeof NoticiasRoute
+  '/postulaciones': typeof PostulacionesRoute
   '/servidor': typeof ServidorRoute
   '/soporte': typeof SoporteRoute
   '/notificaciones': typeof AuthenticatedNotificacionesRoute
@@ -179,7 +195,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/normativas': typeof NormativasRoute
   '/noticias': typeof NoticiasRoute
+  '/postulaciones': typeof PostulacionesRoute
   '/servidor': typeof ServidorRoute
   '/soporte': typeof SoporteRoute
   '/_authenticated/notificaciones': typeof AuthenticatedNotificacionesRoute
@@ -201,7 +219,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/normativas'
     | '/noticias'
+    | '/postulaciones'
     | '/servidor'
     | '/soporte'
     | '/notificaciones'
@@ -221,7 +241,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/normativas'
     | '/noticias'
+    | '/postulaciones'
     | '/servidor'
     | '/soporte'
     | '/notificaciones'
@@ -242,7 +264,9 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/normativas'
     | '/noticias'
+    | '/postulaciones'
     | '/servidor'
     | '/soporte'
     | '/_authenticated/notificaciones'
@@ -264,7 +288,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  NormativasRoute: typeof NormativasRoute
   NoticiasRoute: typeof NoticiasRoute
+  PostulacionesRoute: typeof PostulacionesRoute
   ServidorRoute: typeof ServidorRoute
   SoporteRoute: typeof SoporteRoute
   ApiPublicMtaHeartbeatRoute: typeof ApiPublicMtaHeartbeatRoute
@@ -293,11 +319,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/normativas': {
+      id: '/normativas'
+      path: '/normativas'
+      fullPath: '/normativas'
+      preLoaderRoute: typeof NormativasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/noticias': {
       id: '/noticias'
       path: '/noticias'
       fullPath: '/noticias'
       preLoaderRoute: typeof NoticiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/postulaciones': {
+      id: '/postulaciones'
+      path: '/postulaciones'
+      fullPath: '/postulaciones'
+      preLoaderRoute: typeof PostulacionesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servidor': {
@@ -445,7 +485,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  NormativasRoute: NormativasRoute,
   NoticiasRoute: NoticiasRoute,
+  PostulacionesRoute: PostulacionesRoute,
   ServidorRoute: ServidorRoute,
   SoporteRoute: SoporteRoute,
   ApiPublicMtaHeartbeatRoute: ApiPublicMtaHeartbeatRoute,

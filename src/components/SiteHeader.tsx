@@ -29,6 +29,7 @@ export function SiteHeader() {
     { to: "/servidor", label: "Servidor" },
     { to: "/soporte", label: "Soporte" },
     { to: "/noticias", label: "Noticias" },
+    { to: "/normativas", label: "Normativas" },
   ];
   if (user) main.push({ to: "/mis-tickets", label: "Mis tickets" });
 
@@ -60,11 +61,11 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl">
       <div className="container-page flex h-16 items-center gap-3">
-        <Link to="/" className="brand-title mr-2 text-base text-foreground">
+        <Link to="/" className="brand-title mr-2 shrink-0 whitespace-nowrap text-base text-foreground">
           <span className="text-primary">DINASTIA</span> RP
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {main.map((item) => (
             <Link key={item.to} to={item.to} className={linkClass(item.to)}>
               {item.label}
@@ -166,7 +167,7 @@ export function SiteHeader() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="lg:hidden" aria-label="Menú">
+              <Button variant="outline" size="icon" className="xl:hidden" aria-label="Menú">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>

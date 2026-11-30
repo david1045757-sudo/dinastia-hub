@@ -12,3 +12,5 @@
 Home occupancy and availability rules live in a presentation-only helper with unit tests; keep it independent of polling and API transport so visual changes do not alter requests.
 
 Profile and rank reads must be scoped to owners and authorized workflows; registration uses a boolean-only username availability function so anonymous checks never expose profile records.
+
+Community regulations and staff application scaffolding use local content definitions; do not enable submissions without an authenticated persistence and review flow, because the current form is intentionally closed.

@@ -22,6 +22,8 @@ export function SiteFooter() {
           <Link to="/noticias" className="hover:text-primary">
             Noticias
           </Link>
+          <Link to="/normativas" className="hover:text-primary">Normativas</Link>
+          <Link to="/postulaciones" className="hover:text-primary">Postulación a staff</Link>
         </nav>
       </div>
       <div className="container-page pb-8 text-xs text-muted-foreground">
