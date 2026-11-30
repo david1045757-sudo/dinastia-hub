@@ -1,9 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { homeStatus } from "./home-status";
-import type { MtaServerStatus } from "./mtaApi";
 
-function status(online: boolean, is_open: boolean, players_online: number, max_players: number) {
-  return { online, is_open, players_online, max_players } as MtaServerStatus;
+function status(online, is_open, players_online, max_players) {
+  return { online, is_open, players_online, max_players };
 }
 
 describe("Inicio: estado y ocupación", () => {
