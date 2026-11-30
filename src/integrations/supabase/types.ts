@@ -407,6 +407,7 @@ export type Database = {
     Functions: {
       has_perm: { Args: { _perm: string; _user_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      is_username_available: { Args: { _username: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

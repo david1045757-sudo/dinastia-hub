@@ -69,12 +69,15 @@ function AuthPage() {
     }
     setBusy(true);
 
-    const { data: taken } = await supabase
-      .from("profiles")
-      .select("id")
-      .ilike("username", username)
-      .maybeSingle();
-    if (taken) {
+    const { data: available, error: availabilityError } = await supabase.rpc(
+      "is_username_available", { _username: username },
+    );
+    if (availabilityError) {
+      setBusy(false);
+      toast.error("No se pudo comprobar el nombre de usuario. Inténtalo de nuevo.");
+      return;
+    }
+    if (!available) {
       setBusy(false);
       toast.error("Ese nombre de usuario ya está en uso.");
       return;
