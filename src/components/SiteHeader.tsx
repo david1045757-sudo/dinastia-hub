@@ -42,6 +42,7 @@ export function SiteHeader() {
   if (hasPerm("admin.ranks")) adminItems.push({ to: "/admin/rangos", label: "Rangos" });
   if (hasPerm("admin.servers")) adminItems.push({ to: "/admin/servidores", label: "Servidores" });
   if (hasPerm("news.manage")) adminItems.push({ to: "/admin/noticias", label: "Noticias" });
+  if (hasPerm("news.manage")) adminItems.push({ to: "/admin/normativas", label: "Normativas" });
   if (hasPerm("admin.logs")) adminItems.push({ to: "/admin/logs", label: "Registros" });
 
   async function handleSignOut() {
@@ -137,6 +138,11 @@ export function SiteHeader() {
                   <DropdownMenuItem asChild>
                     <Link to="/perfil">Mi perfil</Link>
                   </DropdownMenuItem>
+                  {hasPerm("news.manage") && (
+                    <DropdownMenuItem asChild>
+                      <Link to="/admin/normativas">Gestionar normativas</Link>
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem asChild>
                     <Link to="/mis-tickets">Mis tickets</Link>
                   </DropdownMenuItem>

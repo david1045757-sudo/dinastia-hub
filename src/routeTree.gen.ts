@@ -20,6 +20,7 @@ import { Route as SoporteRouteImport } from './routes/soporte'
 import { Route as AuthenticatedNotificacionesRouteImport } from './routes/_authenticated/notificaciones'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin.logs'
+import { Route as AuthenticatedAdminNormativasRouteImport } from './routes/_authenticated/admin.normativas'
 import { Route as AuthenticatedAdminNoticiasRouteImport } from './routes/_authenticated/admin.noticias'
 import { Route as AuthenticatedAdminRangosRouteImport } from './routes/_authenticated/admin.rangos'
 import { Route as AuthenticatedAdminServidoresRouteImport } from './routes/_authenticated/admin.servidores'
@@ -86,6 +87,12 @@ const AuthenticatedAdminLogsRoute = AuthenticatedAdminLogsRouteImport.update({
   path: '/admin/logs',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminNormativasRoute =
+  AuthenticatedAdminNormativasRouteImport.update({
+    id: '/admin/normativas',
+    path: '/admin/normativas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminNoticiasRoute =
   AuthenticatedAdminNoticiasRouteImport.update({
     id: '/admin/noticias',
@@ -157,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/admin/normativas': typeof AuthenticatedAdminNormativasRoute
   '/admin/noticias': typeof AuthenticatedAdminNoticiasRoute
   '/admin/rangos': typeof AuthenticatedAdminRangosRoute
   '/admin/servidores': typeof AuthenticatedAdminServidoresRoute
@@ -179,6 +187,7 @@ export interface FileRoutesByTo {
   '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/admin/normativas': typeof AuthenticatedAdminNormativasRoute
   '/admin/noticias': typeof AuthenticatedAdminNoticiasRoute
   '/admin/rangos': typeof AuthenticatedAdminRangosRoute
   '/admin/servidores': typeof AuthenticatedAdminServidoresRoute
@@ -203,6 +212,7 @@ export interface FileRoutesById {
   '/_authenticated/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/_authenticated/admin/logs': typeof AuthenticatedAdminLogsRoute
+  '/_authenticated/admin/normativas': typeof AuthenticatedAdminNormativasRoute
   '/_authenticated/admin/noticias': typeof AuthenticatedAdminNoticiasRoute
   '/_authenticated/admin/rangos': typeof AuthenticatedAdminRangosRoute
   '/_authenticated/admin/servidores': typeof AuthenticatedAdminServidoresRoute
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/notificaciones'
     | '/perfil'
     | '/admin/logs'
+    | '/admin/normativas'
     | '/admin/noticias'
     | '/admin/rangos'
     | '/admin/servidores'
@@ -249,6 +260,7 @@ export interface FileRouteTypes {
     | '/notificaciones'
     | '/perfil'
     | '/admin/logs'
+    | '/admin/normativas'
     | '/admin/noticias'
     | '/admin/rangos'
     | '/admin/servidores'
@@ -272,6 +284,7 @@ export interface FileRouteTypes {
     | '/_authenticated/notificaciones'
     | '/_authenticated/perfil'
     | '/_authenticated/admin/logs'
+    | '/_authenticated/admin/normativas'
     | '/_authenticated/admin/noticias'
     | '/_authenticated/admin/rangos'
     | '/_authenticated/admin/servidores'
@@ -375,6 +388,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminLogsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/normativas': {
+      id: '/_authenticated/admin/normativas'
+      path: '/admin/normativas'
+      fullPath: '/admin/normativas'
+      preLoaderRoute: typeof AuthenticatedAdminNormativasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/noticias': {
       id: '/_authenticated/admin/noticias'
       path: '/admin/noticias'
@@ -452,6 +472,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedNotificacionesRoute: typeof AuthenticatedNotificacionesRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
   AuthenticatedAdminLogsRoute: typeof AuthenticatedAdminLogsRoute
+  AuthenticatedAdminNormativasRoute: typeof AuthenticatedAdminNormativasRoute
   AuthenticatedAdminNoticiasRoute: typeof AuthenticatedAdminNoticiasRoute
   AuthenticatedAdminRangosRoute: typeof AuthenticatedAdminRangosRoute
   AuthenticatedAdminServidoresRoute: typeof AuthenticatedAdminServidoresRoute
@@ -467,6 +488,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedNotificacionesRoute: AuthenticatedNotificacionesRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
   AuthenticatedAdminLogsRoute: AuthenticatedAdminLogsRoute,
+  AuthenticatedAdminNormativasRoute: AuthenticatedAdminNormativasRoute,
   AuthenticatedAdminNoticiasRoute: AuthenticatedAdminNoticiasRoute,
   AuthenticatedAdminRangosRoute: AuthenticatedAdminRangosRoute,
   AuthenticatedAdminServidoresRoute: AuthenticatedAdminServidoresRoute,
