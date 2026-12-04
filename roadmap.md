@@ -5,3 +5,8 @@
 - [x] Preparar creación, edición y publicación de reglas desde Administración.
 - [x] Conectar Normativas con las reglas publicadas y verificar accesos.
 - [x] Identificar la primera cuenta administrativa para el usuario.
+
+# Exclusividad de respuestas en tickets
+- [ ] Restringir respuestas y reclamaciones en la base de datos.
+- [ ] Añadir acceso de colaboradores y bloqueo de respuesta en el hilo.
+- [ ] Verificar encargado, Dueños, colaboradores y liberación con pruebas.

@@ -15,3 +15,5 @@ Profile and rank reads must be scoped to owners and authorized workflows; regist
 
 Regulation categories and staff application scaffolding use local content definitions; do not enable staff submissions without an authenticated persistence and review flow, because the current form is intentionally closed.
 Regulation content is persisted in public.regulations; reuse the existing news.manage permission for administrative writes and draft reads, and expose only published rules publicly so content management follows existing authorization.
+
+Ticket reply authorization is enforced by database policies and locking triggers; use the scoped access RPCs for the UI and collaborator management so clients cannot bypass claims or retain grants after release.

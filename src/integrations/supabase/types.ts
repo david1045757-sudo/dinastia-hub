@@ -19,21 +19,22 @@ export type Database = {
           action: string
           actor_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
         }
         Update: {
           action?: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
         }
         Relationships: []
@@ -46,6 +47,7 @@ export type Database = {
           server_id: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_seen?: string
@@ -82,6 +84,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -117,6 +120,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -148,6 +152,7 @@ export type Database = {
           updated_at: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -178,6 +183,7 @@ export type Database = {
           priority: number
           slug: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -213,6 +219,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           category: string
@@ -249,6 +256,7 @@ export type Database = {
           players_online: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           closed_reason?: string | null
@@ -289,6 +297,7 @@ export type Database = {
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_reason?: string | null
@@ -330,6 +339,7 @@ export type Database = {
           ticket_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -356,6 +366,36 @@ export type Database = {
           },
         ]
       }
+      ticket_reply_access: {
+        Row: {
+          created_at: string
+          granted_by: string
+          ticket_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          granted_by: string
+          ticket_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          granted_by?: string
+          ticket_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ticket_reply_access_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tickets: {
         Row: {
           category: string
@@ -372,6 +412,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           claimed_by?: string | null
@@ -411,6 +452,7 @@ export type Database = {
           rank_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -438,9 +480,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_write_ticket_message: {
+        Args: { _internal: boolean; _ticket_id: string }
+        Returns: boolean
+      }
+      get_ticket_reply_access: { Args: { _ticket_id: string }; Returns: Json }
       has_perm: { Args: { _perm: string; _user_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      is_ticket_owner_rank: { Args: { _user_id: string }; Returns: boolean }
       is_username_available: { Args: { _username: string }; Returns: boolean }
+      set_ticket_reply_access: {
+        Args: { _allowed: boolean; _ticket_id: string; _user_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

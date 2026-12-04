@@ -12,6 +12,8 @@ export const Route = createFileRoute("/_authenticated/staff/tickets/$id")({
       { name: "description", content: "Gestión de un ticket de soporte de DINASTIA RP." },
       { property: "og:title", content: "Ticket · Staff — DINASTIA RP" },
       { property: "og:description", content: "Gestión de soporte del staff." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (
@@ -25,6 +27,7 @@ function StaffTicketDetail() {
   const { id } = Route.useParams();
   const { data, isLoading } = useQuery({
     queryKey: ["ticket", id],
+    refetchInterval: 30_000,
     queryFn: async () => {
       const { data, error } = await supabase.from("tickets").select("*").eq("id", id).maybeSingle();
       if (error) throw error;

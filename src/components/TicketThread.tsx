@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { TicketStatusBadge } from "@/components/TicketStatusBadge";
 import { CATEGORIES, PRIORITIES, STATUS_LABEL, TICKET_STATUSES, formatDateTime } from "@/lib/dinastia";
+import { parseTicketReplyAccess } from "@/lib/ticket-reply-access";
 
 export type TicketRow = {
   id: string;
@@ -39,11 +40,24 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
   const [body, setBody] = useState("");
   const [internal, setInternal] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [accessBusy, setAccessBusy] = useState(false);
+
+  const { data: access, error: accessError } = useQuery({
+    queryKey: ["ticket-reply-access", ticket.id, user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("get_ticket_reply_access", { _ticket_id: ticket.id });
+      if (error) throw error;
+      return parseTicketReplyAccess(data);
+    },
+    enabled: Boolean(user),
+    refetchInterval: 30_000,
+  });
 
   const isOwner = ticket.user_id === user?.id;
   const isStaffAgent = hasPerm("tickets.reply");
-  const canInternal = hasPerm("tickets.internal");
-  const closed = ticket.status === "cerrado";
+  const canInternal = access?.can_internal === true;
+  const closed = (access?.status ?? ticket.status) === "cerrado";
+  const claimedBy = access ? access.claimed_by : ticket.claimed_by;
 
   const { data: messages } = useQuery({
     queryKey: ["ticket-messages", ticket.id],
@@ -100,13 +114,14 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
 
   function invalidateTicket() {
     void queryClient.invalidateQueries({ queryKey: ["ticket", ticket.id] });
+    void queryClient.invalidateQueries({ queryKey: ["ticket-reply-access", ticket.id] });
     void queryClient.invalidateQueries({ queryKey: ["my-tickets"] });
     void queryClient.invalidateQueries({ queryKey: ["staff-tickets"] });
   }
 
   async function sendMessage(e: React.FormEvent) {
     e.preventDefault();
-    if (!user || !body.trim()) return;
+    if (!user || !body.trim() || !access?.can_reply || (internal && !canInternal)) return;
     setBusy(true);
     const { error } = await supabase.from("ticket_messages").insert({
       ticket_id: ticket.id,
@@ -117,6 +132,7 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
     setBusy(false);
     if (error) {
       toast.error(error.message);
+      invalidateTicket();
       return;
     }
     setBody("");
@@ -128,12 +144,26 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
     values: Database["public"]["Tables"]["tickets"]["Update"],
     successMsg: string,
   ) {
+    setAccessBusy(true);
     const { error } = await supabase.from("tickets").update(values).eq("id", ticket.id);
+    setAccessBusy(false);
     if (error) {
       toast.error(error.message);
+      invalidateTicket();
       return;
     }
     toast.success(successMsg);
+    invalidateTicket();
+  }
+
+  async function setReplyAccess(userId: string, allowed: boolean) {
+    setAccessBusy(true);
+    const { error } = await supabase.rpc("set_ticket_reply_access", {
+      _ticket_id: ticket.id, _user_id: userId, _allowed: allowed,
+    });
+    setAccessBusy(false);
+    if (error) toast.error(error.message);
+    else toast.success(allowed ? "Acceso concedido" : "Acceso retirado");
     invalidateTicket();
   }
 
@@ -190,7 +220,7 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
             {isOwner && " Si necesitas más ayuda, abre uno nuevo."}
           </p>
         ) : (
-          (isOwner || isStaffAgent) && (
+          access?.can_reply ? (
             <form onSubmit={sendMessage} className="surface-panel mt-5 space-y-4 p-5">
               <Label htmlFor="reply">Responder</Label>
               <Textarea
@@ -202,7 +232,7 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
                 required
               />
               <div className="flex flex-wrap items-center gap-4">
-                {canInternal && (
+                {(canInternal || internal) && (
                   <div className="flex items-center gap-2">
                     <Switch id="internal" checked={internal} onCheckedChange={setInternal} />
                     <Label htmlFor="internal" className="text-sm text-muted-foreground">
@@ -210,11 +240,18 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
                     </Label>
                   </div>
                 )}
-                <Button type="submit" className="ml-auto" disabled={busy}>
+                <Button type="submit" className="ml-auto" disabled={busy || (internal && !canInternal)}>
                   {busy ? "Enviando…" : "Enviar respuesta"}
                 </Button>
               </div>
             </form>
+          ) : (
+            <p className="surface-panel mt-5 flex items-center gap-2 p-5 text-sm text-muted-foreground">
+              <Lock className="h-4 w-4 shrink-0" />
+              {accessError ? "No se pudo comprobar tu acceso. Inténtalo de nuevo." :
+                !access ? "Comprobando acceso…" :
+                "Solo el encargado, los Dueños y el staff autorizado pueden responder. Solicita acceso al encargado o espera a que libere el ticket."}
+            </p>
           )
         )}
       </div>
@@ -232,13 +269,13 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
             <Row label="Prioridad" value={ticket.priority} />
             <Row
               label="Reclamado por"
-              value={ticket.claimed_by ? (people?.[ticket.claimed_by] ?? "Staff") : "Sin reclamar"}
+               value={claimedBy ? (people?.[claimedBy] ?? "Staff") : "Sin reclamar"}
             />
             <Row label="Actualizado" value={formatDateTime(ticket.updated_at)} />
           </dl>
         </div>
 
-        {isStaffAgent && (
+        {(isStaffAgent || access?.is_dueno) && (
           <div className="surface-panel space-y-4 p-5">
             <h2 className="text-sm font-semibold tracking-wide uppercase">Gestión de staff</h2>
 
@@ -291,18 +328,20 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
               </Select>
             </div>
 
-            {hasPerm("tickets.claim") &&
-              (ticket.claimed_by === user?.id ? (
+            {(hasPerm("tickets.claim") || access?.is_dueno) &&
+              (claimedBy === user?.id ? (
                 <Button
                   variant="outline"
                   className="w-full"
+                  disabled={accessBusy || !access}
                   onClick={() => void patch({ claimed_by: null }, "Ticket liberado")}
                 >
                   Liberar ticket
                 </Button>
-              ) : (
+              ) : (!claimedBy || access?.is_dueno) ? (
                 <Button
                   className="w-full"
+                  disabled={accessBusy || !access}
                   onClick={() =>
                     void patch(
                       { claimed_by: user?.id ?? null, status: ticket.status === "abierto" ? "en_proceso" : ticket.status },
@@ -312,7 +351,28 @@ export function TicketThread({ ticket, backLink }: { ticket: TicketRow; backLink
                 >
                   Reclamar ticket
                 </Button>
+              ) : (
+                <p className="text-sm text-muted-foreground">Este ticket ya tiene encargado.</p>
               ))}
+          </div>
+        )}
+
+        {access?.can_manage && (
+          <div className="surface-panel space-y-4 p-5">
+            <h2 className="text-sm font-semibold uppercase">Staff autorizado</h2>
+            {access.staff.length === 0 && <p className="text-sm text-muted-foreground">No hay otros miembros de staff disponibles.</p>}
+            {access.staff.map((person) => (
+              <div key={person.id} className="flex items-center justify-between gap-3">
+                <Label htmlFor={`access-${person.id}`} className="min-w-0 break-words">{person.username}</Label>
+                <Switch
+                  id={`access-${person.id}`}
+                  aria-label={`Permitir respuestas de ${person.username}`}
+                  checked={person.allowed}
+                  disabled={accessBusy || (closed && !person.allowed)}
+                  onCheckedChange={(allowed) => void setReplyAccess(person.id, allowed)}
+                />
+              </div>
+            ))}
           </div>
         )}
 
