@@ -13,13 +13,15 @@ import { SHIFT_MAX_MS, formatDateTime, formatDuration, formatHours, formatTime }
 export const Route = createFileRoute("/_authenticated/staff/actividad")({
   head: () => ({
     meta: [
-      { title: "Actividad del staff — DINASTIA RP" },
+      { title: "Actividad del staff — IMPACTO RP" },
       {
         name: "description",
-        content: "Turnos, horas y presencia en el servidor del equipo de staff de DINASTIA RP.",
+        content: "Turnos, horas y presencia en el servidor del equipo de staff de IMPACTO RP.",
       },
-      { property: "og:title", content: "Actividad del staff — DINASTIA RP" },
-      { property: "og:description", content: "Control de turnos del staff de DINASTIA RP." },
+      { property: "og:title", content: "Actividad del staff — IMPACTO RP" },
+      { property: "og:description", content: "Control de turnos del staff de IMPACTO RP." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

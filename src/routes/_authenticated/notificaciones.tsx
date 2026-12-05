@@ -9,13 +9,15 @@ import { formatDateTime } from "@/lib/dinastia";
 export const Route = createFileRoute("/_authenticated/notificaciones")({
   head: () => ({
     meta: [
-      { title: "Notificaciones — DINASTIA RP" },
+      { title: "Notificaciones — IMPACTO RP" },
       {
         name: "description",
         content: "Avisos en tiempo real de tickets, estado del servidor y actividad del staff.",
       },
-      { property: "og:title", content: "Notificaciones — DINASTIA RP" },
-      { property: "og:description", content: "Tus avisos en DINASTIA RP." },
+      { property: "og:title", content: "Notificaciones — IMPACTO RP" },
+      { property: "og:description", content: "Tus avisos en IMPACTO RP." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: NotificationsPage,

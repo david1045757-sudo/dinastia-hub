@@ -8,10 +8,10 @@ import { staffApplicationSections, staffApplicationsOpen } from "@/lib/community
 
 export const Route = createFileRoute("/postulaciones")({
   head: () => ({ meta: [
-    { title: "Postulación a staff — DINASTIA RP" },
-    { name: "description", content: "Consulta la convocatoria y la postulación al equipo de staff de DINASTIA RP." },
-    { property: "og:title", content: "Postulación a staff — DINASTIA RP" },
-    { property: "og:description", content: "Convocatoria al equipo de la comunidad DINASTIA RP." },
+    { title: "Postulación a staff — IMPACTO RP" },
+    { name: "description", content: "Consulta la convocatoria y la postulación al equipo de staff de IMPACTO RP." },
+    { property: "og:title", content: "Postulación a staff — IMPACTO RP" },
+    { property: "og:description", content: "Convocatoria al equipo de la comunidad IMPACTO RP." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -23,7 +23,7 @@ function StaffApplicationsPage() {
     <div className="container-page py-14">
       <header className="max-w-2xl">
         <ShieldCheck className="mb-5 size-8 text-primary" />
-        <p className="text-xs font-medium text-primary uppercase">Equipo DINASTIA RP</p>
+        <p className="text-xs font-medium text-primary uppercase">Equipo IMPACTO RP</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-normal sm:text-5xl">Postulación a staff</h1>
         <p className="mt-4 text-muted-foreground">Tu próximo paso dentro de la comunidad.</p>
       </header>

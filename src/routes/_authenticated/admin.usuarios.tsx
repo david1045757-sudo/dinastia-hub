@@ -19,10 +19,12 @@ import { formatDate } from "@/lib/dinastia";
 export const Route = createFileRoute("/_authenticated/admin/usuarios")({
   head: () => ({
     meta: [
-      { title: "Usuarios — Administración DINASTIA RP" },
-      { name: "description", content: "Gestión de usuarios y rangos de la comunidad DINASTIA RP." },
-      { property: "og:title", content: "Usuarios — Administración DINASTIA RP" },
+      { title: "Usuarios — Administración IMPACTO RP" },
+      { name: "description", content: "Gestión de usuarios y rangos de la comunidad IMPACTO RP." },
+      { property: "og:title", content: "Usuarios — Administración IMPACTO RP" },
       { property: "og:description", content: "Panel de administración de usuarios." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

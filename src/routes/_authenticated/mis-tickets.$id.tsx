@@ -7,10 +7,10 @@ import { TicketThread, type TicketRow } from "@/components/TicketThread";
 export const Route = createFileRoute("/_authenticated/mis-tickets/$id")({
   head: () => ({
     meta: [
-      { title: "Detalle del ticket — DINASTIA RP" },
-      { name: "description", content: "Conversación de tu ticket de soporte en DINASTIA RP." },
-      { property: "og:title", content: "Detalle del ticket — DINASTIA RP" },
-      { property: "og:description", content: "Conversación de soporte en DINASTIA RP." },
+      { title: "Detalle del ticket — IMPACTO RP" },
+      { name: "description", content: "Conversación de tu ticket de soporte en IMPACTO RP." },
+      { property: "og:title", content: "Detalle del ticket — IMPACTO RP" },
+      { property: "og:description", content: "Conversación de soporte en IMPACTO RP." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

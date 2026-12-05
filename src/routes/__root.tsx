@@ -82,23 +82,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DINASTIA RP — Comunidad MTA:SA" },
+      { title: "IMPACTO RP — Comunidad MTA:SA" },
       {
         name: "description",
         content:
-          "Plataforma oficial de la comunidad DINASTIA RP: estado del servidor, soporte, tickets y noticias.",
+          "Plataforma oficial de la comunidad IMPACTO RP: estado del servidor, soporte, tickets y noticias.",
       },
-      { property: "og:title", content: "DINASTIA RP — Comunidad MTA:SA" },
+      { property: "og:title", content: "IMPACTO RP — Comunidad MTA:SA" },
       {
         property: "og:description",
-        content: "Estado del servidor, soporte y noticias de la comunidad DINASTIA RP.",
+        content: "Estado del servidor, soporte y noticias de la comunidad IMPACTO RP.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

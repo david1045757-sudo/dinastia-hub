@@ -14,10 +14,12 @@ import { ALL_PERMISSIONS, slugify } from "@/lib/dinastia";
 export const Route = createFileRoute("/_authenticated/admin/rangos")({
   head: () => ({
     meta: [
-      { title: "Rangos — Administración DINASTIA RP" },
-      { name: "description", content: "Configura rangos y permisos del staff de DINASTIA RP." },
-      { property: "og:title", content: "Rangos — Administración DINASTIA RP" },
+      { title: "Rangos — Administración IMPACTO RP" },
+      { name: "description", content: "Configura rangos y permisos del staff de IMPACTO RP." },
+      { property: "og:title", content: "Rangos — Administración IMPACTO RP" },
       { property: "og:description", content: "Gestión de rangos y permisos." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

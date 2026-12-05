@@ -1,13 +1,12 @@
 import { Link } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-border/70">
       <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="brand-title text-sm">
-            <span className="text-primary">DINASTIA</span> RP
-          </p>
+          <Link to="/" aria-label="IMPACTO RP · Inicio"><BrandLogo className="mb-3 w-28" /></Link>
           <p className="mt-1 text-sm text-muted-foreground">
             Comunidad de rol para MTA:SA. Tu historia comienza aquí.
           </p>
@@ -27,7 +26,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="container-page pb-8 text-xs text-muted-foreground">
-        © {new Date().getFullYear()} DINASTIA RP. Todos los derechos reservados.
+        © {new Date().getFullYear()} IMPACTO RP. Todos los derechos reservados.
       </div>
     </footer>
   );

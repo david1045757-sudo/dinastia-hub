@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/BrandLogo";
 
 type NavItem = { to: string; label: string };
 
@@ -62,8 +63,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl">
       <div className="container-page flex h-16 items-center gap-3">
-        <Link to="/" className="brand-title mr-2 shrink-0 whitespace-nowrap text-base text-foreground">
-          <span className="text-primary">DINASTIA</span> RP
+        <Link to="/" aria-label="IMPACTO RP · Inicio" className="mr-2 shrink-0">
+          <BrandLogo className="w-24" />
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex">
@@ -178,8 +179,8 @@ export function SiteHeader() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[86vw] max-w-sm overflow-y-auto">
-              <SheetTitle className="brand-title text-sm">
-                <span className="text-primary">DINASTIA</span> RP
+              <SheetTitle>
+                <BrandLogo className="w-32" />
               </SheetTitle>
               <div className="mt-6 flex flex-col gap-1">
                 {main.map((item) => (

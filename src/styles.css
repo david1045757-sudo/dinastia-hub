@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * DINASTIA RP — Design system
+ * IMPACTO RP — Design system
  * Fondo oscuro neutro + azul cielo claro como color de identidad.
  * Todos los colores en oklch y expuestos como tokens semánticos.
  */
@@ -71,7 +71,7 @@
   --popover: oklch(0.205 0.014 254);
   --popover-foreground: oklch(0.96 0.005 250);
 
-  /* Azul cielo claro — identidad DINASTIA RP */
+  /* Azul cielo claro — identidad IMPACTO RP */
   --primary: oklch(0.8 0.115 227);
   --primary-foreground: oklch(0.2 0.03 250);
 
@@ -142,6 +142,15 @@
   margin-inline: auto;
   max-width: 72rem;
   padding-inline: 1.25rem;
+}
+
+.brand-logo-image {
+  position: absolute;
+  width: 117.925%;
+  max-width: none;
+  height: auto;
+  left: -8.962%;
+  top: -49.402%;
 }
 
 @utility surface-panel {

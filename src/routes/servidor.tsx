@@ -9,17 +9,19 @@ import { formatDateTime } from "@/lib/dinastia";
 export const Route = createFileRoute("/servidor")({
   head: () => ({
     meta: [
-      { title: "Servidor — DINASTIA RP" },
+      { title: "Servidor — IMPACTO RP" },
       {
         name: "description",
         content:
-          "Estado en vivo del servidor DINASTIA RP: jugadores conectados, capacidad, versión de MTA:SA y disponibilidad.",
+          "Estado en vivo del servidor IMPACTO RP: jugadores conectados, capacidad, versión de MTA:SA y disponibilidad.",
       },
-      { property: "og:title", content: "Servidor — DINASTIA RP" },
+      { property: "og:title", content: "Servidor — IMPACTO RP" },
       {
         property: "og:description",
-        content: "Consulta el estado en vivo del servidor DINASTIA RP.",
+        content: "Consulta el estado en vivo del servidor IMPACTO RP.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ServerPage,
@@ -84,7 +86,7 @@ function ServerPage() {
         <p className="text-xs tracking-[0.3em] text-primary uppercase">Servidor</p>
         <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">Estado del servidor</h1>
         <p className="mt-3 text-muted-foreground">
-          Consulta en tiempo real el estado del servidor DINASTIA RP, jugadores conectados y disponibilidad.
+          Consulta en tiempo real el estado del servidor IMPACTO RP, jugadores conectados y disponibilidad.
         </p>
       </header>
 

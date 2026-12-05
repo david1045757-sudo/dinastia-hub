@@ -16,10 +16,12 @@ import { formatDateTime, slugify } from "@/lib/dinastia";
 export const Route = createFileRoute("/_authenticated/admin/noticias")({
   head: () => ({
     meta: [
-      { title: "Noticias — Administración DINASTIA RP" },
-      { name: "description", content: "Publica y edita los comunicados oficiales de DINASTIA RP." },
-      { property: "og:title", content: "Noticias — Administración DINASTIA RP" },
+      { title: "Noticias — Administración IMPACTO RP" },
+      { name: "description", content: "Publica y edita los comunicados oficiales de IMPACTO RP." },
+      { property: "og:title", content: "Noticias — Administración IMPACTO RP" },
       { property: "og:description", content: "Gestión de noticias de la comunidad." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

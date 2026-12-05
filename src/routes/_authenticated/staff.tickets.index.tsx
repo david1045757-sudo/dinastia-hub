@@ -10,10 +10,12 @@ import { CATEGORIES, STATUS_LABEL, TICKET_STATUSES, formatDateTime } from "@/lib
 export const Route = createFileRoute("/_authenticated/staff/tickets/")({
   head: () => ({
     meta: [
-      { title: "Bandeja de soporte — DINASTIA RP" },
-      { name: "description", content: "Gestión de tickets del equipo de staff de DINASTIA RP." },
-      { property: "og:title", content: "Bandeja de soporte — DINASTIA RP" },
+      { title: "Bandeja de soporte — IMPACTO RP" },
+      { name: "description", content: "Gestión de tickets del equipo de staff de IMPACTO RP." },
+      { property: "og:title", content: "Bandeja de soporte — IMPACTO RP" },
       { property: "og:description", content: "Panel de tickets del staff." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

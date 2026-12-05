@@ -15,10 +15,12 @@ import { formatDateTime, serverIsOnline } from "@/lib/dinastia";
 export const Route = createFileRoute("/_authenticated/admin/servidores")({
   head: () => ({
     meta: [
-      { title: "Servidores — Administración DINASTIA RP" },
-      { name: "description", content: "Configura los servidores MTA:SA de DINASTIA RP." },
-      { property: "og:title", content: "Servidores — Administración DINASTIA RP" },
+      { title: "Servidores — Administración IMPACTO RP" },
+      { name: "description", content: "Configura los servidores MTA:SA de IMPACTO RP." },
+      { property: "og:title", content: "Servidores — Administración IMPACTO RP" },
       { property: "og:description", content: "Gestión de servidores MTA:SA." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

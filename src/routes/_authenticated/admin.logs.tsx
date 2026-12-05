@@ -7,10 +7,12 @@ import { formatDateTime } from "@/lib/dinastia";
 export const Route = createFileRoute("/_authenticated/admin/logs")({
   head: () => ({
     meta: [
-      { title: "Registros — Administración DINASTIA RP" },
-      { name: "description", content: "Auditoría de acciones del staff y del sistema en DINASTIA RP." },
-      { property: "og:title", content: "Registros — Administración DINASTIA RP" },
+      { title: "Registros — Administración IMPACTO RP" },
+      { name: "description", content: "Auditoría de acciones del staff y del sistema en IMPACTO RP." },
+      { property: "og:title", content: "Registros — Administración IMPACTO RP" },
       { property: "og:description", content: "Auditoría de la plataforma." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

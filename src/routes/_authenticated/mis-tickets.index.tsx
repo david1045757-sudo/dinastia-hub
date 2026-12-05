@@ -11,10 +11,12 @@ import { formatDateTime } from "@/lib/dinastia";
 export const Route = createFileRoute("/_authenticated/mis-tickets/")({
   head: () => ({
     meta: [
-      { title: "Mis tickets — DINASTIA RP" },
-      { name: "description", content: "Consulta y responde tus tickets de soporte en DINASTIA RP." },
-      { property: "og:title", content: "Mis tickets — DINASTIA RP" },
-      { property: "og:description", content: "Tus tickets de soporte en DINASTIA RP." },
+      { title: "Mis tickets — IMPACTO RP" },
+      { name: "description", content: "Consulta y responde tus tickets de soporte en IMPACTO RP." },
+      { property: "og:title", content: "Mis tickets — IMPACTO RP" },
+      { property: "og:description", content: "Tus tickets de soporte en IMPACTO RP." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: MyTickets,

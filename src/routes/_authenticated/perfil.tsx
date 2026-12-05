@@ -15,10 +15,12 @@ import { formatDate, formatDateTime, formatHours } from "@/lib/dinastia";
 export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
     meta: [
-      { title: "Mi perfil — DINASTIA RP" },
-      { name: "description", content: "Gestiona tu perfil, rango y actividad en DINASTIA RP." },
-      { property: "og:title", content: "Mi perfil — DINASTIA RP" },
-      { property: "og:description", content: "Tu cuenta en la comunidad DINASTIA RP." },
+      { title: "Mi perfil — IMPACTO RP" },
+      { name: "description", content: "Gestiona tu perfil, rango y actividad en IMPACTO RP." },
+      { property: "og:title", content: "Mi perfil — IMPACTO RP" },
+      { property: "og:description", content: "Tu cuenta en la comunidad IMPACTO RP." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ProfilePage,

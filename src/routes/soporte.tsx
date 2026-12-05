@@ -7,14 +7,16 @@ import { CheckCircle2 } from "lucide-react";
 export const Route = createFileRoute("/soporte")({
   head: () => ({
     meta: [
-      { title: "Soporte — DINASTIA RP" },
+      { title: "Soporte — IMPACTO RP" },
       {
         name: "description",
         content:
-          "Abre un ticket de soporte en DINASTIA RP. El staff responde tus dudas, reportes y apelaciones.",
+          "Abre un ticket de soporte en IMPACTO RP. El staff responde tus dudas, reportes y apelaciones.",
       },
-      { property: "og:title", content: "Soporte — DINASTIA RP" },
-      { property: "og:description", content: "Sistema de tickets de soporte de DINASTIA RP." },
+      { property: "og:title", content: "Soporte — IMPACTO RP" },
+      { property: "og:description", content: "Sistema de tickets de soporte de IMPACTO RP." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SupportPage,

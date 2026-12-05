@@ -17,10 +17,10 @@ import { PageHeader, PermissionGate } from "@/components/PermissionGate";
 
 export const Route = createFileRoute("/_authenticated/admin/normativas")({
   head: () => ({ meta: [
-    { title: "Normativas — Administración DINASTIA RP" },
-    { name: "description", content: "Gestiona las reglas oficiales y borradores de DINASTIA RP." },
-    { property: "og:title", content: "Normativas — Administración DINASTIA RP" },
-    { property: "og:description", content: "Administración de las normativas de la comunidad DINASTIA RP." },
+    { title: "Normativas — Administración IMPACTO RP" },
+    { name: "description", content: "Gestiona las reglas oficiales y borradores de IMPACTO RP." },
+    { property: "og:title", content: "Normativas — Administración IMPACTO RP" },
+    { property: "og:description", content: "Administración de las normativas de la comunidad IMPACTO RP." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -84,7 +84,7 @@ function AdminRegulations() {
 
   return (
     <div className="container-page py-14">
-      <PageHeader eyebrow="Administración" title="Normativas" description="Reglas oficiales de DINASTIA RP" />
+      <PageHeader eyebrow="Administración" title="Normativas" description="Reglas oficiales de IMPACTO RP" />
       <div className="mt-10 grid items-start gap-12 lg:grid-cols-2">
         <form onSubmit={save} className="space-y-5">
           <h2 className="text-xl font-semibold">{editing ? "Editar regla" : "Nueva regla"}</h2>

@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { BrandLogo } from "@/components/BrandLogo";
 
 type Search = { modo?: "registro" | "login" | undefined };
 
@@ -15,14 +16,16 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Acceder — DINASTIA RP" },
+      { title: "Acceder — IMPACTO RP" },
       {
         name: "description",
         content:
-          "Inicia sesión o crea tu cuenta en DINASTIA RP para abrir tickets de soporte y seguir la comunidad.",
+          "Inicia sesión o crea tu cuenta en IMPACTO RP para abrir tickets de soporte y seguir la comunidad.",
       },
-      { property: "og:title", content: "Acceder — DINASTIA RP" },
-      { property: "og:description", content: "Crea tu cuenta de la comunidad DINASTIA RP." },
+      { property: "og:title", content: "Acceder — IMPACTO RP" },
+      { property: "og:description", content: "Crea tu cuenta de la comunidad IMPACTO RP." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,
@@ -98,7 +101,7 @@ function AuthPage() {
       return;
     }
     if (data.session) {
-      toast.success("¡Cuenta creada! Bienvenido a DINASTIA RP.");
+      toast.success("¡Cuenta creada! Bienvenido a IMPACTO RP.");
       void navigate({ to: "/perfil", replace: true });
     } else {
       toast.success("Cuenta creada. Revisa tu correo para confirmarla.");
@@ -110,9 +113,7 @@ function AuthPage() {
     <div className="container-page flex justify-center py-16">
       <div className="w-full max-w-md">
         <div className="text-center">
-          <p className="brand-title text-sm">
-            <span className="text-primary">DINASTIA</span> RP
-          </p>
+          <BrandLogo className="mx-auto w-40" />
           <h1 className="mt-3 text-2xl font-semibold">
             {tab === "login" ? "Iniciar sesión" : "Crear cuenta"}
           </h1>

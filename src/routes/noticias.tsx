@@ -5,17 +5,19 @@ import { formatDate } from "@/lib/dinastia";
 export const Route = createFileRoute("/noticias")({
   head: () => ({
     meta: [
-      { title: "Noticias — DINASTIA RP" },
+      { title: "Noticias — IMPACTO RP" },
       {
         name: "description",
         content:
-          "Anuncios oficiales, actualizaciones y eventos de la comunidad DINASTIA RP en MTA:SA.",
+          "Anuncios oficiales, actualizaciones y eventos de la comunidad IMPACTO RP en MTA:SA.",
       },
-      { property: "og:title", content: "Noticias — DINASTIA RP" },
+      { property: "og:title", content: "Noticias — IMPACTO RP" },
       {
         property: "og:description",
-        content: "Todas las novedades y anuncios oficiales de DINASTIA RP.",
+        content: "Todas las novedades y anuncios oficiales de IMPACTO RP.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: NewsPage,
@@ -30,7 +32,7 @@ function NewsPage() {
         <p className="text-xs tracking-[0.3em] text-primary uppercase">Comunidad</p>
         <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">Noticias y anuncios</h1>
         <p className="mt-3 text-muted-foreground">
-          Todo lo que ocurre en DINASTIA RP, contado por el equipo oficial.
+          Todo lo que ocurre en IMPACTO RP, contado por el equipo oficial.
         </p>
       </header>
 

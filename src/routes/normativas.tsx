@@ -7,10 +7,10 @@ import { useRegulations } from "@/hooks/useRegulations";
 
 export const Route = createFileRoute("/normativas")({
   head: () => ({ meta: [
-    { title: "Normativas — DINASTIA RP" },
-    { name: "description", content: "Consulta las normativas oficiales de la comunidad DINASTIA RP y sus categorías de roleplay." },
-    { property: "og:title", content: "Normativas — DINASTIA RP" },
-    { property: "og:description", content: "Normativa general, roleplay, facciones y staff de DINASTIA RP." },
+    { title: "Normativas — IMPACTO RP" },
+    { name: "description", content: "Consulta las normativas oficiales de la comunidad IMPACTO RP y sus categorías de roleplay." },
+    { property: "og:title", content: "Normativas — IMPACTO RP" },
+    { property: "og:description", content: "Normativa general, roleplay, facciones y staff de IMPACTO RP." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),

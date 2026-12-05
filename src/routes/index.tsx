@@ -4,24 +4,24 @@ import { Ticket, Users, Power, ArrowRight } from "lucide-react";
 import { getMtaServerStatus, type MtaServerStatus } from "@/lib/mtaApi";
 import { Button } from "@/components/ui/button";
 import { homeStatus } from "@/lib/home-status";
-import cityImage from "@/assets/dinastia-los-santos.jpg";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const POLL_INTERVAL = 30000;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "DINASTIA RP — Comunidad de rol MTA:SA" },
+      { title: "IMPACTO RP — Comunidad de rol MTA:SA" },
       {
         name: "description",
         content:
-          "Estado en vivo del servidor DINASTIA RP: jugadores conectados, disponibilidad y soporte para la comunidad MTA:SA.",
+          "Estado en vivo del servidor IMPACTO RP: jugadores conectados, disponibilidad y soporte para la comunidad MTA:SA.",
       },
-      { property: "og:title", content: "DINASTIA RP — Comunidad de rol MTA:SA" },
+      { property: "og:title", content: "IMPACTO RP — Comunidad de rol MTA:SA" },
       {
         property: "og:description",
         content:
-          "Consulta el estado del servidor DINASTIA RP y abre tu ticket de soporte.",
+          "Consulta el estado del servidor IMPACTO RP y abre tu ticket de soporte.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -65,16 +65,14 @@ function Home() {
 
   return (
     <main className="relative overflow-hidden">
-      <section className="relative isolate flex min-h-[520px] items-center justify-center px-5 py-16 text-center sm:min-h-[580px] sm:py-20">
-        <img src={cityImage} width={1536} height={1024} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-background/50" />
+      <section className="relative isolate flex min-h-[520px] items-center justify-center bg-background px-5 py-12 text-center sm:min-h-[580px] sm:py-14">
+        <BrandLogo decorative className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[min(1100px,160vw)] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[0.08]" />
         <div className="w-full max-w-3xl">
         <p className="text-xs font-medium text-primary uppercase">
           MTA:SA · ROLEPLAY
         </p>
-        <h1 className="mt-5 text-5xl font-extrabold tracking-normal sm:text-7xl lg:text-8xl">
-          <span className="text-foreground">DINASTIA</span>{" "}
-          <span className="text-primary">RP</span>
+        <h1 className="mx-auto mt-5 w-full max-w-[440px]">
+          <BrandLogo animated className="w-full" />
         </h1>
         <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
           Tu historia comienza aquí.
