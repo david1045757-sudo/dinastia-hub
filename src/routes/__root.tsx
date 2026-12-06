@@ -16,6 +16,7 @@ import { AuthProvider } from "@/lib/auth";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
+import { MusicWelcome } from "@/components/MusicWelcome";
 
 function NotFoundComponent() {
   return (
@@ -142,6 +143,7 @@ function RootComponent() {
           <SiteFooter />
         </div>
         <Toaster position="top-right" />
+        <MusicWelcome />
       </AuthProvider>
     </QueryClientProvider>
   );

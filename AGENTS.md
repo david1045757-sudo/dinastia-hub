@@ -21,3 +21,5 @@ Ticket reply authorization is enforced by database policies and locking triggers
 Use the shared BrandLogo component for uploaded logo placements, with CDN pointers and a static reduced-motion alternative; keep branding changes independent of API identifiers and transport.
 
 Scope player-presence reads to staff.shift or staff.activity permissions in database policies, matching the existing activity screen without changing MTA transport.
+
+Keep the background audio controller in the shared root layout and its source in audio-config; start playback only from a user action so navigation preserves audio without browser autoplay violations.

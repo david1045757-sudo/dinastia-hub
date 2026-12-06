@@ -21,3 +21,9 @@
 - [x] Proteger horas, historiales y cierres de tickets.
 - [x] Impedir autoescalación mediante rangos y asignaciones.
 - [x] Verificar cada regla con pruebas aisladas y actualizar los hallazgos.
+
+# Bienvenida con música
+- [x] Preparar bienvenida con dos opciones y controles compartidos de reproducción y volumen.
+- [x] Escribir guía paso a paso para cambiar la canción.
+- [x] Verificar bienvenida y navegación en ordenador y teléfono.
+- [ ] Incorporar y comprobar la canción real: pendiente del archivo o enlace elegido por David.
