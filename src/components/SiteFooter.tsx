@@ -10,6 +10,10 @@ export function SiteFooter() {
           <p className="mt-1 text-sm text-muted-foreground">
             Comunidad de rol para MTA:SA. Tu historia comienza aquí.
           </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Dueños: <span className="font-medium text-foreground">NoSoyInmortal</span> y{" "}
+            <span className="font-medium text-foreground">CH1N4T0</span>
+          </p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
           <Link to="/servidor" className="hover:text-primary">
