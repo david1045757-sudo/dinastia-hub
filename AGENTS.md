@@ -19,3 +19,5 @@ Regulation content is persisted in public.regulations; reuse the existing news.m
 Ticket reply authorization is enforced by database policies and locking triggers; use the scoped access RPCs for the UI and collaborator management so clients cannot bypass claims or retain grants after release.
 
 Use the shared BrandLogo component for uploaded logo placements, with CDN pointers and a static reduced-motion alternative; keep branding changes independent of API identifiers and transport.
+
+Scope player-presence reads to staff.shift or staff.activity permissions in database policies, matching the existing activity screen without changing MTA transport.
