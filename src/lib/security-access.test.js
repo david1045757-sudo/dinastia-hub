@@ -51,21 +51,17 @@ run("Players can read only their assigned rank", async () => {
   expect(rows.map(row => row.id)).toEqual(assigned.map(row => row.rank_id));
 });
 
-test("Registration rejects malformed names without exposing profiles", async () => {
+test("Visitors cannot query whether a username is registered", async () => {
   const result = await request("rpc/is_username_available", false, {
-    method: "POST", body: JSON.stringify({ _username: "%" }),
+    method: "POST", body: JSON.stringify({ _username: "Existing_User" }),
   });
-  expect(result.status).toBe(200);
-  expect(await result.json()).toBe(false);
+  expect([401, 403, 404]).toContain(result.status);
 });
 
-run("Registration checks an existing name with a boolean only", async () => {
-  const profileResult = await request("profiles?select=username", true);
-  const [profile] = await profileResult.json();
-  expect(typeof profile?.username).toBe("string");
-  const result = await request("rpc/is_username_available", false, {
-    method: "POST", body: JSON.stringify({ _username: profile.username }),
+for (const table of ["news", "regulations"]) {
+  test(`Visitors can still read published ${table}`, async () => {
+    const result = await request(`${table}?select=id&published=is.true`);
+    expect(result.status).toBe(200);
+    expect(Array.isArray(await result.json())).toBe(true);
   });
-  expect(result.status).toBe(200);
-  expect(await result.json()).toBe(false);
-});
+}

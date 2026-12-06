@@ -486,6 +486,10 @@ export type Database = {
       }
       get_ticket_reply_access: { Args: { _ticket_id: string }; Returns: Json }
       has_perm: { Args: { _perm: string; _user_id: string }; Returns: boolean }
+      has_perm_internal: {
+        Args: { _perm: string; _user_id: string }
+        Returns: boolean
+      }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       is_ticket_owner_rank: { Args: { _user_id: string }; Returns: boolean }
       is_username_available: { Args: { _username: string }; Returns: boolean }

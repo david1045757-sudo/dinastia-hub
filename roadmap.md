@@ -7,11 +7,17 @@
 - [x] Identificar la primera cuenta administrativa para el usuario.
 
 # Exclusividad de respuestas en tickets
-- [ ] Restringir respuestas y reclamaciones en la base de datos.
-- [ ] Añadir acceso de colaboradores y bloqueo de respuesta en el hilo.
-- [ ] Verificar encargado, Dueños, colaboradores y liberación con pruebas.
+- [x] Restringir respuestas y reclamaciones en la base de datos.
+- [x] Añadir acceso de colaboradores y bloqueo de respuesta en el hilo.
+- [x] Verificar encargado, Dueños, colaboradores y liberación con pruebas.
 # Identidad visual
 - [x] Colocar el logo subido en el inicio, fondo y navegación; actualizar el favicon.
 - [x] Cambiar el nombre visible general a IMPACTO RP sin alterar la integración MTA.
 - [x] Verificar imágenes y navegación en escritorio y móvil.
 - [x] Sustituir el logo por la nueva imagen subida y verificar sus versiones animada, estática y favicon.
+
+# Correcciones de seguridad seleccionadas
+- [x] Impedir enumeración de nombres y permisos ajenos.
+- [x] Proteger horas, historiales y cierres de tickets.
+- [x] Impedir autoescalación mediante rangos y asignaciones.
+- [x] Verificar cada regla con pruebas aisladas y actualizar los hallazgos.

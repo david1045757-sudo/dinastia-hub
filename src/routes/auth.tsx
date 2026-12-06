@@ -72,20 +72,6 @@ function AuthPage() {
     }
     setBusy(true);
 
-    const { data: available, error: availabilityError } = await supabase.rpc(
-      "is_username_available", { _username: username },
-    );
-    if (availabilityError) {
-      setBusy(false);
-      toast.error("No se pudo comprobar el nombre de usuario. Inténtalo de nuevo.");
-      return;
-    }
-    if (!available) {
-      setBusy(false);
-      toast.error("Ese nombre de usuario ya está en uso.");
-      return;
-    }
-
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -97,7 +83,11 @@ function AuthPage() {
     setBusy(false);
 
     if (error) {
-      toast.error(error.message);
+      toast.error(
+        error.message.toLowerCase().includes("database error")
+          ? "No se pudo crear la cuenta. Comprueba el correo y elige otro nombre de usuario."
+          : error.message,
+      );
       return;
     }
     if (data.session) {

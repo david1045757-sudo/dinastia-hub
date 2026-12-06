@@ -29,6 +29,13 @@
       "when": 1796515890419,
       "tag": "0003_restrict_mta_presence_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796517835567,
+      "tag": "0004_fix_selected_access_control_findings",
+      "breakpoints": true
     }
   ]
 }
