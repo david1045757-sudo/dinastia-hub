@@ -14,3 +14,4 @@
 - [x] Colocar el logo subido en el inicio, fondo y navegación; actualizar el favicon.
 - [x] Cambiar el nombre visible general a IMPACTO RP sin alterar la integración MTA.
 - [x] Verificar imágenes y navegación en escritorio y móvil.
+- [x] Sustituir el logo por la nueva imagen subida y verificar sus versiones animada, estática y favicon.

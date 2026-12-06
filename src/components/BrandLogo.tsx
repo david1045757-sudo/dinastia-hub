@@ -1,5 +1,5 @@
-import animatedLogo from "@/assets/impacto-logo.gif.asset.json";
-import staticLogo from "@/assets/impacto-logo-static.png.asset.json";
+import animatedLogo from "@/assets/impacto-logo-new.gif.asset.json";
+import staticLogo from "@/assets/impacto-logo-new-static.png.asset.json";
 import { cn } from "@/lib/utils";
 
 export function BrandLogo({ className, decorative = false, animated = false }: {
@@ -8,7 +8,7 @@ export function BrandLogo({ className, decorative = false, animated = false }: {
   animated?: boolean;
 }) {
   return (
-    <span className={cn("relative block aspect-[424/251] overflow-hidden", className)} aria-hidden={decorative || undefined}>
+    <span className={cn("relative block aspect-[457/333] overflow-hidden", className)} aria-hidden={decorative || undefined}>
       <picture>
         {animated && <source media="(prefers-reduced-motion: reduce)" srcSet={staticLogo.url} />}
         <img src={animated ? animatedLogo.url : staticLogo.url} width={500} height={500}
