@@ -26,4 +26,9 @@
 - [x] Preparar bienvenida con dos opciones y controles compartidos de reproducción y volumen.
 - [x] Escribir guía paso a paso para cambiar la canción.
 - [x] Verificar bienvenida y navegación en ordenador y teléfono.
-- [ ] Incorporar y comprobar la canción real: pendiente del archivo o enlace elegido por David.
+- [x] Sustituir configuración manual por gestión permanente de canciones.
+
+# Gestión de música
+- [ ] Habilitar subida y eliminación para Administrador y Dueño, con máximo de cinco canciones protegido.
+- [ ] Reproducir un ciclo aleatorio sin repeticiones y conservar controles actuales.
+- [ ] Verificar almacenamiento, permisos, límite y final del ciclo.
