@@ -24,4 +24,4 @@ Scope player-presence reads to staff.shift or staff.activity permissions in data
 
 Keep the audio controller in the shared root layout and playback preferences in audio-config; load the permanent music library through scoped database/storage policies and start cycles only from a user action to preserve audio across navigation without autoplay violations.
 Use five unique bounded music slots to enforce the library limit under concurrent uploads; reserve before uploading, publish after storage validation, and remove the file before deleting its row to prevent orphaned audio.
-Music management checks exact authorized rank slugs through an authenticated database helper; private-bucket signed playback links only expose published tracks to visitors.
+Music management checks exact authorized rank slugs through an authenticated database helper; visitors cannot read storage directly. The public music server function accepts no file paths, signs only published tracks for one hour, and returns no private library data.

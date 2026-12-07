@@ -50,6 +50,13 @@
       "when": 1796601813038,
       "tag": "0006_qualify_music_storage_paths",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796602181285,
+      "tag": "0007_restrict_music_storage_reads",
+      "breakpoints": true
     }
   ]
 }

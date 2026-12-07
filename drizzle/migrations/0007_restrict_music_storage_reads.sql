@@ -1,0 +1,1 @@
+DROP POLICY music_audio_read ON storage.objects;
