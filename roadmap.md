@@ -29,6 +29,6 @@
 - [x] Sustituir configuración manual por gestión permanente de canciones.
 
 # Gestión de música
-- [ ] Habilitar subida y eliminación para Administrador y Dueño, con máximo de cinco canciones protegido.
-- [ ] Reproducir un ciclo aleatorio sin repeticiones y conservar controles actuales.
-- [ ] Verificar almacenamiento, permisos, límite y final del ciclo.
+- [x] Habilitar subida y eliminación para Administrador y Dueño, con máximo de cinco canciones protegido.
+- [x] Reproducir un ciclo aleatorio sin repeticiones y conservar controles actuales.
+- [x] Verificar almacenamiento, permisos, límite y final del ciclo.

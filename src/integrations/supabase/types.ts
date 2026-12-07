@@ -72,6 +72,34 @@ export type Database = {
           },
         ]
       }
+      music_tracks: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          path: string
+          ready: boolean
+          slot: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          path: string
+          ready?: boolean
+          slot: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          path?: string
+          ready?: boolean
+          slot?: number
+        }
+        Relationships: []
+      }
       news: {
         Row: {
           author_id: string | null
@@ -480,6 +508,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_manage_music: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_write_ticket_message: {
         Args: { _internal: boolean; _ticket_id: string }
         Returns: boolean

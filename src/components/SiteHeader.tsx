@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/BrandLogo";
+import { canManageMusic } from "@/lib/music";
 
 type NavItem = { to: string; label: string };
 
@@ -39,6 +40,7 @@ export function SiteHeader() {
   if (hasPerm("staff.activity")) staffItems.push({ to: "/staff/actividad", label: "Actividad" });
 
   const adminItems: NavItem[] = [];
+  if (canManageMusic(rank?.slug)) adminItems.push({ to: "/admin/musica", label: "Gestión de música" });
   if (hasPerm("admin.users")) adminItems.push({ to: "/admin/usuarios", label: "Usuarios" });
   if (hasPerm("admin.ranks")) adminItems.push({ to: "/admin/rangos", label: "Rangos" });
   if (hasPerm("admin.servers")) adminItems.push({ to: "/admin/servidores", label: "Servidores" });

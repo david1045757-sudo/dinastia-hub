@@ -36,6 +36,20 @@
       "when": 1796517835567,
       "tag": "0004_fix_selected_access_control_findings",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796601727686,
+      "tag": "0005_music_library_slots",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796601813038,
+      "tag": "0006_qualify_music_storage_paths",
+      "breakpoints": true
     }
   ]
 }

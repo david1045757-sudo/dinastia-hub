@@ -4,7 +4,9 @@ import { toast } from "sonner";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { MUSIC_URL, MUSIC_INITIAL_VOLUME, MUSIC_SESSION_KEY } from "@/lib/audio-config";
+import { MUSIC_INITIAL_VOLUME, MUSIC_SESSION_KEY } from "@/lib/audio-config";
+import { playableMusic } from "@/hooks/useMusic";
+import { nextInCycle, shuffledCycle } from "@/lib/music";
 
 export function MusicWelcome() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -12,6 +14,10 @@ export function MusicWelcome() {
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(MUSIC_INITIAL_VOLUME);
+  const [busy, setBusy] = useState(false);
+  const queue = useRef<Awaited<ReturnType<typeof playableMusic>> | null>(null);
+  const current = useRef<Awaited<ReturnType<typeof playableMusic>>[number] | null>(null);
+  const starting = useRef(false);
 
   useEffect(() => {
     try {
@@ -27,19 +33,38 @@ export function MusicWelcome() {
   }, [volume]);
 
   async function playMusic() {
-    if (!MUSIC_URL) {
-      toast.info("La canción todavía no está disponible.");
-      return;
-    }
+    if (starting.current) return;
     const audio = audioRef.current;
     if (!audio) return;
+    starting.current = true;
+    setBusy(true);
     try {
+      if (!current.current) {
+        if (!queue.current) queue.current = shuffledCycle(await playableMusic());
+        current.current = nextInCycle(queue.current);
+        if (!current.current) {
+          queue.current = null;
+          toast.info("No hay canciones disponibles.");
+          return;
+        }
+        audio.src = current.current.url;
+      }
       audio.volume = volume;
       await audio.play();
     } catch {
       setPlaying(false);
       toast.error("No se pudo reproducir la música. Puedes volver a intentarlo.");
+    } finally { starting.current = false; setBusy(false); }
+  }
+
+  function ended() {
+    current.current = null;
+    if (!queue.current?.length) {
+      queue.current = null;
+      setPlaying(false);
+      return;
     }
+    void playMusic();
   }
 
   function enter(withMusic: boolean) {
@@ -53,10 +78,12 @@ export function MusicWelcome() {
 
   return (
     <>
-      <audio ref={audioRef} src={MUSIC_URL || undefined} loop preload="none"
+      <audio ref={audioRef} preload="none" onEnded={ended}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         onError={() => {
           setPlaying(false);
+          current.current = null;
+          queue.current = null;
           toast.error("La música no está disponible en este momento.");
         }} />
       <Dialog open={welcomeOpen} onOpenChange={(open) => { if (!open) enter(false); }}>
@@ -75,7 +102,7 @@ export function MusicWelcome() {
       </Dialog>
       {ready && !welcomeOpen && (
         <div className="fixed bottom-4 left-4 z-40 flex h-12 max-w-[calc(100%-2rem)] items-center gap-2 rounded-lg border border-border bg-surface px-2 shadow-elevated" role="group" aria-label="Música de fondo">
-          <Button variant="ghost" size="icon" aria-label={playing ? "Pausar música" : "Reproducir música"} title={playing ? "Pausar música" : "Reproducir música"}
+          <Button variant="ghost" size="icon" disabled={busy} aria-label={playing ? "Pausar música" : "Reproducir música"} title={playing ? "Pausar música" : "Reproducir música"}
             onClick={() => { if (playing) audioRef.current?.pause(); else void playMusic(); }}>
             {playing ? <Pause className="text-primary" /> : <Play />}
           </Button>

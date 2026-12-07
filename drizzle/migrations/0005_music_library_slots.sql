@@ -1,0 +1,24 @@
+CREATE FUNCTION public.can_manage_music() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.user_ranks ur JOIN public.ranks r ON r.id=ur.rank_id WHERE ur.user_id=(select auth.uid()) AND r.slug IN ('administrador','dueno')) $$;
+REVOKE ALL ON FUNCTION public.can_manage_music() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.can_manage_music() TO authenticated, service_role;
+CREATE TABLE public.music_tracks (slot smallint PRIMARY KEY CHECK(slot BETWEEN 1 AND 5), id uuid NOT NULL DEFAULT gen_random_uuid() UNIQUE, name text NOT NULL CHECK(length(name) BETWEEN 1 AND 200), path text NOT NULL UNIQUE CHECK(path ~ '\.mp3$'), ready boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.music_tracks TO anon;
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.music_tracks TO authenticated;
+GRANT ALL ON public.music_tracks TO service_role;
+ALTER TABLE public.music_tracks ENABLE ROW LEVEL SECURITY;
+CREATE POLICY music_public_read ON public.music_tracks FOR SELECT TO anon USING(ready);
+CREATE POLICY music_authenticated_read ON public.music_tracks FOR SELECT TO authenticated USING(ready OR (select public.can_manage_music()));
+CREATE POLICY music_insert ON public.music_tracks FOR INSERT TO authenticated WITH CHECK((select public.can_manage_music()) AND NOT ready);
+CREATE POLICY music_update ON public.music_tracks FOR UPDATE TO authenticated USING((select public.can_manage_music())) WITH CHECK((select public.can_manage_music()));
+CREATE POLICY music_delete ON public.music_tracks FOR DELETE TO authenticated USING((select public.can_manage_music()));
+INSERT INTO public.music_tracks(slot,name,path,ready) SELECT 1,'LIL NAAY - PASAO DE FARMACIA','LIL NAAY - PASAO DE FARMACIA (VIDEO OFICIAL) - Lil Naay.mp3',true WHERE EXISTS(SELECT 1 FROM storage.objects WHERE bucket_id='musica' AND name='LIL NAAY - PASAO DE FARMACIA (VIDEO OFICIAL) - Lil Naay.mp3');
+CREATE FUNCTION public.guard_music_track() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN
+IF TG_OP='DELETE' THEN IF EXISTS(SELECT 1 FROM storage.objects WHERE bucket_id='musica' AND name=OLD.path) THEN RAISE EXCEPTION 'Remove audio file before deleting track'; END IF; RETURN OLD; END IF;
+IF TG_OP='UPDATE' AND (NEW.slot<>OLD.slot OR NEW.id<>OLD.id OR NEW.path<>OLD.path) THEN RAISE EXCEPTION 'Track identity cannot change'; END IF;
+IF NEW.ready AND NOT EXISTS(SELECT 1 FROM storage.objects WHERE bucket_id='musica' AND name=NEW.path AND metadata->>'mimetype' IN ('audio/mpeg','audio/mp3')) THEN RAISE EXCEPTION 'Upload an MP3 before publishing'; END IF;
+RETURN NEW; END $$;
+CREATE TRIGGER guard_music_track BEFORE INSERT OR UPDATE OR DELETE ON public.music_tracks FOR EACH ROW EXECUTE FUNCTION public.guard_music_track();
+CREATE POLICY music_audio_read ON storage.objects FOR SELECT TO anon,authenticated USING(bucket_id='musica' AND EXISTS(SELECT 1 FROM public.music_tracks t WHERE t.path=name AND t.ready));
+CREATE POLICY music_audio_admin_read ON storage.objects FOR SELECT TO authenticated USING(bucket_id='musica' AND (select public.can_manage_music()));
+CREATE POLICY music_audio_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='musica' AND (select public.can_manage_music()) AND EXISTS(SELECT 1 FROM public.music_tracks t WHERE t.path=name AND NOT t.ready));
+CREATE POLICY music_audio_delete ON storage.objects FOR DELETE TO authenticated USING(bucket_id='musica' AND (select public.can_manage_music()));

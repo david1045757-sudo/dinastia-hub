@@ -1,0 +1,2 @@
+ALTER POLICY music_audio_read ON storage.objects USING(bucket_id='musica' AND EXISTS(SELECT 1 FROM public.music_tracks t WHERE t.path=storage.objects.name AND t.ready));
+ALTER POLICY music_audio_insert ON storage.objects WITH CHECK(bucket_id='musica' AND (select public.can_manage_music()) AND EXISTS(SELECT 1 FROM public.music_tracks t WHERE t.path=storage.objects.name AND NOT t.ready));
