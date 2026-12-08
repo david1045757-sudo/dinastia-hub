@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Search } from "lucide-react";
+import { KeyRound, Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { canResetPasswords, passwordResetSchema } from "@/lib/password-management";
+import { resetUserPassword } from "@/lib/password-management.functions";
 import {
   Select,
   SelectContent,
@@ -35,9 +41,26 @@ export const Route = createFileRoute("/_authenticated/admin/usuarios")({
 });
 
 function AdminUsers() {
-  const { user } = useAuth();
+  const { user, rank } = useAuth();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
+  const [target, setTarget] = useState<{ id: string; username: string } | null>(null);
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const isOwner = canResetPasswords(rank?.slug);
+  const resetPassword = useServerFn(resetUserPassword);
+  const resetMutation = useMutation({
+    mutationFn: resetPassword,
+    onSuccess: result => {
+      setTarget(null);
+      setPassword("");
+      setConfirmation("");
+      toast.success("Contraseña actualizada. No se ha enviado ningún correo.");
+      if (!result.auditCompleted) toast.warning("El cambio quedó registrado, pero no se pudo actualizar su resultado en el historial.");
+      void queryClient.invalidateQueries({ queryKey: ["logs"] });
+    },
+    onError: error => toast.error(error.message),
+  });
 
   const { data: ranks } = useQuery({
     queryKey: ["ranks"],
@@ -109,6 +132,7 @@ function AdminUsers() {
               <th className="px-5 py-3">Usuario</th>
               <th className="px-5 py-3">Registro</th>
               <th className="px-5 py-3">Rango</th>
+              {isOwner && <th className="px-5 py-3">Contraseña</th>}
             </tr>
           </thead>
           <tbody>
@@ -133,11 +157,16 @@ function AdminUsers() {
                     </SelectContent>
                   </Select>
                 </td>
+                {isOwner && <td className="px-5 py-3">
+                  <Button variant="outline" size="sm" aria-label={`Cambiar contraseña de ${u.username}`} onClick={() => {
+                    setPassword(""); setConfirmation(""); resetMutation.reset(); setTarget(u);
+                  }}><KeyRound className="h-4 w-4" /> Cambiar contraseña</Button>
+                </td>}
               </tr>
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td className="px-5 py-6 text-muted-foreground" colSpan={3}>
+                <td className="px-5 py-6 text-muted-foreground" colSpan={isOwner ? 4 : 3}>
                   No se han encontrado usuarios.
                 </td>
               </tr>
@@ -145,6 +174,35 @@ function AdminUsers() {
           </tbody>
         </table>
       </div>
+      <Dialog open={isOwner && target !== null} onOpenChange={open => {
+        if (!open && !resetMutation.isPending) { setTarget(null); setPassword(""); setConfirmation(""); }
+      }}>
+        <DialogContent onEscapeKeyDown={event => { if (resetMutation.isPending) event.preventDefault(); }} onInteractOutside={event => { if (resetMutation.isPending) event.preventDefault(); }}>
+          <DialogHeader>
+            <DialogTitle>Cambiar contraseña</DialogTitle>
+            <DialogDescription>Cuenta: {target?.username}. El usuario deberá entrar con la nueva contraseña. Comunícasela por un medio privado; no se enviará un correo.</DialogDescription>
+          </DialogHeader>
+          <form className="space-y-4" onSubmit={event => {
+            event.preventDefault();
+            if (!target || resetMutation.isPending) return;
+            const parsed = passwordResetSchema.safeParse({ userId: target.id, password, confirmation });
+            if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Revisa las contraseñas."); return; }
+            resetMutation.mutate({ data: parsed.data });
+          }}>
+            <div className="space-y-2"><Label htmlFor="new-password">Nueva contraseña</Label>
+              <Input id="new-password" type="password" autoComplete="new-password" required minLength={6} maxLength={128} value={password} disabled={resetMutation.isPending} onChange={e => setPassword(e.target.value)} />
+            </div>
+            <div className="space-y-2"><Label htmlFor="confirm-password">Confirmar contraseña</Label>
+              <Input id="confirm-password" type="password" autoComplete="new-password" required value={confirmation} disabled={resetMutation.isPending} onChange={e => setConfirmation(e.target.value)} />
+            </div>
+            <p className="text-xs text-muted-foreground">Mínimo 6 caracteres. Las contraseñas no se guardan en el historial administrativo.</p>
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="outline" disabled={resetMutation.isPending} onClick={() => { setTarget(null); setPassword(""); setConfirmation(""); }}>Cancelar</Button>
+              <Button type="submit" disabled={resetMutation.isPending}>{resetMutation.isPending ? "Guardando…" : "Guardar contraseña"}</Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

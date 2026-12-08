@@ -32,3 +32,8 @@
 - [x] Habilitar subida y eliminación para Administrador y Dueño, con máximo de cinco canciones protegido.
 - [x] Reproducir un ciclo aleatorio sin repeticiones y conservar controles actuales.
 - [x] Verificar almacenamiento, permisos, límite y final del ciclo.
+
+# Contraseñas gestionadas por el Dueño
+- [x] Añadir cambio de contraseña sin correo, exclusivo para Dueño y registrado sin contraseñas.
+- [x] Añadir controles de confirmación en Usuarios sin alterar la gestión de rangos.
+- [x] Verificar cambio real, rechazo de otros rangos y compilación.

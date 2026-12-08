@@ -26,3 +26,5 @@ Keep the audio controller in the shared root layout and playback preferences in 
 Prepare a single shuffled queue on client arrival and reuse it across playback and navigation; never refill an exhausted queue or reset it on audio errors, to prevent repeats in a visit.
 Use five unique bounded music slots to enforce the library limit under concurrent uploads; reserve before uploading, publish after storage validation, and remove the file before deleting its row to prevent orphaned audio.
 Music management checks exact authorized rank slugs through an authenticated database helper; visitors cannot read storage directly. The public music server function accepts no file paths, signs only published tracks for one hour, and returns no private library data.
+
+Password resets use an authenticated POST server function that verifies the caller's exact owner rank through their scoped client before using the admin Auth API; audit only actor, target and outcome, never credentials, and keep email settings unchanged.
