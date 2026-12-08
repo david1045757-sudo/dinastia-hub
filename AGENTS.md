@@ -23,5 +23,6 @@ Use the shared BrandLogo component for uploaded logo placements, with CDN pointe
 Scope player-presence reads to staff.shift or staff.activity permissions in database policies, matching the existing activity screen without changing MTA transport.
 
 Keep the audio controller in the shared root layout and playback preferences in audio-config; load the permanent music library through scoped database/storage policies and start cycles only from a user action to preserve audio across navigation without autoplay violations.
+Prepare a single shuffled queue on client arrival and reuse it across playback and navigation; never refill an exhausted queue or reset it on audio errors, to prevent repeats in a visit.
 Use five unique bounded music slots to enforce the library limit under concurrent uploads; reserve before uploading, publish after storage validation, and remove the file before deleting its row to prevent orphaned audio.
 Music management checks exact authorized rank slugs through an authenticated database helper; visitors cannot read storage directly. The public music server function accepts no file paths, signs only published tracks for one hour, and returns no private library data.

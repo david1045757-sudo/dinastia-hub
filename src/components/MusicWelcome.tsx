@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { MUSIC_INITIAL_VOLUME, MUSIC_SESSION_KEY } from "@/lib/audio-config";
 import { playableMusic } from "@/hooks/useMusic";
-import { nextInCycle, shuffledCycle } from "@/lib/music";
+import { nextInCycle, prepareMusicCycle } from "@/lib/music";
 
 export function MusicWelcome() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -18,6 +18,12 @@ export function MusicWelcome() {
   const queue = useRef<Awaited<ReturnType<typeof playableMusic>> | null>(null);
   const current = useRef<Awaited<ReturnType<typeof playableMusic>>[number] | null>(null);
   const starting = useRef(false);
+  const [prepareCycle] = useState(() => prepareMusicCycle(playableMusic));
+
+  useEffect(() => {
+    // Prepare on arrival, without assigning an audio source or starting playback.
+    void prepareCycle().catch(() => { /* Reintentar cuando se solicite reproducción. */ });
+  }, [prepareCycle]);
 
   useEffect(() => {
     try {
@@ -40,11 +46,10 @@ export function MusicWelcome() {
     setBusy(true);
     try {
       if (!current.current) {
-        if (!queue.current) queue.current = shuffledCycle(await playableMusic());
+        if (!queue.current) queue.current = await prepareCycle();
         current.current = nextInCycle(queue.current);
         if (!current.current) {
-          queue.current = null;
-          toast.info("No hay canciones disponibles.");
+          toast.info("No hay más canciones en este ciclo.");
           return;
         }
         audio.src = current.current.url;
@@ -60,7 +65,6 @@ export function MusicWelcome() {
   function ended() {
     current.current = null;
     if (!queue.current?.length) {
-      queue.current = null;
       setPlaying(false);
       return;
     }
@@ -83,7 +87,6 @@ export function MusicWelcome() {
         onError={() => {
           setPlaying(false);
           current.current = null;
-          queue.current = null;
           toast.error("La música no está disponible en este momento.");
         }} />
       <Dialog open={welcomeOpen} onOpenChange={(open) => { if (!open) enter(false); }}>

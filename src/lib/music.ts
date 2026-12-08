@@ -14,3 +14,17 @@ export function shuffledCycle<T>(tracks: readonly T[], random = Math.random): T[
 export function nextInCycle<T>(queue: T[]): T | null {
   return queue.shift() ?? null;
 }
+
+/** Prepares one shared order; failed library reads may be retried. */
+export function prepareMusicCycle<T>(load: () => Promise<readonly T[]>, random = Math.random) {
+  let pending: Promise<T[]> | null = null;
+  return () => {
+    if (!pending) {
+      pending = load().then(tracks => shuffledCycle(tracks, random)).catch(error => {
+        pending = null;
+        throw error;
+      });
+    }
+    return pending;
+  };
+}

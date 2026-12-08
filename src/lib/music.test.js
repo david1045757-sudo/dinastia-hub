@@ -1,7 +1,32 @@
 import { describe, test, expect } from "bun:test";
-import { MUSIC_LIMIT, canManageMusic, shuffledCycle, nextInCycle } from "./music";
+import { MUSIC_LIMIT, canManageMusic, shuffledCycle, nextInCycle, prepareMusicCycle } from "./music";
 
 describe("Música: reglas", () => {
+  test("prepara al entrar y reutiliza el mismo orden sin repetir ni recargar", async () => {
+    let reads = 0;
+    const prepare = prepareMusicCycle(async () => { reads++; return [1, 2, 3]; }, () => 0);
+    const arrival = prepare();
+    expect(reads).toBe(1);
+    expect(prepare()).toBe(arrival);
+    const queue = await arrival;
+    expect(queue).toEqual([2, 3, 1]);
+    expect(nextInCycle(queue)).toBe(2);
+    expect(await prepare()).toBe(queue);
+    expect(nextInCycle(queue)).toBe(3);
+    expect(nextInCycle(queue)).toBe(1);
+    expect(nextInCycle(await prepare())).toBeNull();
+    expect(reads).toBe(1);
+  });
+  test("una carga fallida permite reintentar la preparación", async () => {
+    let reads = 0;
+    const prepare = prepareMusicCycle(async () => {
+      if (++reads === 1) throw new Error("sin conexión");
+      return [1];
+    });
+    await expect(prepare()).rejects.toThrow("sin conexión");
+    expect(await prepare()).toEqual([1]);
+    expect(reads).toBe(2);
+  });
   test("máximo cinco espacios", () => expect(MUSIC_LIMIT).toBe(5));
   test("Administrador puede gestionar", () => expect(canManageMusic("administrador")).toBe(true));
   test("Dueño puede gestionar", () => expect(canManageMusic("dueno")).toBe(true));
