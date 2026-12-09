@@ -32,6 +32,7 @@ import { Route as AuthenticatedStaffActividadRouteImport } from './routes/_authe
 import { Route as AuthenticatedStaffTicketsIndexRouteImport } from './routes/_authenticated/staff.tickets.index'
 import { Route as AuthenticatedStaffTicketsIdRouteImport } from './routes/_authenticated/staff.tickets.$id'
 import { Route as ApiPublicMtaHeartbeatRouteImport } from './routes/api/public/mta/heartbeat'
+import { Route as ApiPublicMusicIdRouteImport } from './routes/api/public/music/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -159,6 +160,11 @@ const ApiPublicMtaHeartbeatRoute = ApiPublicMtaHeartbeatRouteImport.update({
   path: '/api/public/mta/heartbeat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMusicIdRoute = ApiPublicMusicIdRouteImport.update({
+  id: '/api/public/music/$id',
+  path: '/api/public/music/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -182,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/mis-tickets/': typeof AuthenticatedMisTicketsIndexRoute
   '/staff/tickets/$id': typeof AuthenticatedStaffTicketsIdRoute
   '/api/public/mta/heartbeat': typeof ApiPublicMtaHeartbeatRoute
+  '/api/public/music/$id': typeof ApiPublicMusicIdRoute
   '/staff/tickets/': typeof AuthenticatedStaffTicketsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/mis-tickets': typeof AuthenticatedMisTicketsIndexRoute
   '/staff/tickets/$id': typeof AuthenticatedStaffTicketsIdRoute
   '/api/public/mta/heartbeat': typeof ApiPublicMtaHeartbeatRoute
+  '/api/public/music/$id': typeof ApiPublicMusicIdRoute
   '/staff/tickets': typeof AuthenticatedStaffTicketsIndexRoute
 }
 export interface FileRoutesById {
@@ -232,6 +240,7 @@ export interface FileRoutesById {
   '/_authenticated/mis-tickets/': typeof AuthenticatedMisTicketsIndexRoute
   '/_authenticated/staff/tickets/$id': typeof AuthenticatedStaffTicketsIdRoute
   '/api/public/mta/heartbeat': typeof ApiPublicMtaHeartbeatRoute
+  '/api/public/music/$id': typeof ApiPublicMusicIdRoute
   '/_authenticated/staff/tickets/': typeof AuthenticatedStaffTicketsIndexRoute
 }
 export interface FileRouteTypes {
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
     | '/mis-tickets/'
     | '/staff/tickets/$id'
     | '/api/public/mta/heartbeat'
+    | '/api/public/music/$id'
     | '/staff/tickets/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/mis-tickets'
     | '/staff/tickets/$id'
     | '/api/public/mta/heartbeat'
+    | '/api/public/music/$id'
     | '/staff/tickets'
   id:
     | '__root__'
@@ -307,6 +318,7 @@ export interface FileRouteTypes {
     | '/_authenticated/mis-tickets/'
     | '/_authenticated/staff/tickets/$id'
     | '/api/public/mta/heartbeat'
+    | '/api/public/music/$id'
     | '/_authenticated/staff/tickets/'
   fileRoutesById: FileRoutesById
 }
@@ -320,6 +332,7 @@ export interface RootRouteChildren {
   ServidorRoute: typeof ServidorRoute
   SoporteRoute: typeof SoporteRoute
   ApiPublicMtaHeartbeatRoute: typeof ApiPublicMtaHeartbeatRoute
+  ApiPublicMusicIdRoute: typeof ApiPublicMusicIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -485,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMtaHeartbeatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/music/$id': {
+      id: '/api/public/music/$id'
+      path: '/api/public/music/$id'
+      fullPath: '/api/public/music/$id'
+      preLoaderRoute: typeof ApiPublicMusicIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -535,6 +555,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServidorRoute: ServidorRoute,
   SoporteRoute: SoporteRoute,
   ApiPublicMtaHeartbeatRoute: ApiPublicMtaHeartbeatRoute,
+  ApiPublicMusicIdRoute: ApiPublicMusicIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

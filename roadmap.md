@@ -37,3 +37,9 @@
 - [x] Añadir cambio de contraseña sin correo, exclusivo para Dueño y registrado sin contraseñas.
 - [x] Añadir controles de confirmación en Usuarios sin alterar la gestión de rangos.
 - [x] Verificar cambio real, rechazo de otros rangos y compilación.
+
+# Seguridad seleccionada: tickets, staff, música y primer registro
+- [x] Proteger cambios de estado de tickets y condición de staff con pruebas reales.
+- [x] Entregar audio con verificación de publicación en cada solicitud, sin enlaces temporales reutilizables.
+- [ ] Desactivar Dueño automático para el primer registro: pendiente de confirmación de David; conservar Dueños actuales.
+- [x] Actualizar únicamente los tres hallazgos corregidos; conservar activo el del primer registro.

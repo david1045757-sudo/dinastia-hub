@@ -57,6 +57,20 @@
       "when": 1796602181285,
       "tag": "0007_restrict_music_storage_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796780553036,
+      "tag": "0008_guard_selected_ticket_rank_music_changes",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796780637545,
+      "tag": "0009_preserve_music_withdrawal_with_checked_delivery",
+      "breakpoints": true
     }
   ]
 }
